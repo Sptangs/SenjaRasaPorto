@@ -6,11 +6,14 @@ import matcha from './assets/senja-rasa/uji-matcha-latte.png'
 import brioche from './assets/senja-rasa/brioche-truffle-egg.png'
 import almond from './assets/senja-rasa/almond-croissant.png'
 import nasiSenja from './assets/senja-rasa/nasi-goreng-senja.png'
+import lowFidelityImage from './assets/senja-rasa/low-fidelity-rapi.png'
+import uiKitImage from './assets/senja-rasa/ui-kit-rapi.png'
+import userFlowImage from './assets/senja-rasa/user-flow.jpeg'
 
 export const profile = {
   name: 'Septian',
   nim: '254311014',
-  kelas: '2A TRPL',
+  kelas: '3A TRPL',
   campus: 'Politeknik Negeri Madiun',
   role: 'UI/UX Designer & Researcher',
   appName: 'Senja Rasa',
@@ -30,9 +33,14 @@ export const profile = {
 }
 
 export const brandLogo = logo
+export const lowFidelityImageUrl = lowFidelityImage
+export const uiKitImageUrl = uiKitImage
+export const userFlowImageUrl = userFlowImage
 
 export const figmaUrl =
   'https://www.figma.com/design/Q4B8ALqoh1ex4om2JnZOub/Untitled?node-id=0-1'
+export const figmaLowFidelityUrl =
+  'https://www.figma.com/design/Q4B8ALqoh1ex4om2JnZOub/Untitled?node-id=18-133&p=f&t=Oq65WYEmru9AEQi6-0'
 export const figmaPrototypeUrl =
   'https://www.figma.com/proto/Q4B8ALqoh1ex4om2JnZOub/Untitled?node-id=3-4180&p=f&t=iWHCmhyYaRzG2Ul8-0&scaling=scale-down&content-scaling=responsive&page-id=0%3A1&starting-point-node-id=3%3A4180'
 export const figmaPrototypeEmbedUrl =
@@ -122,11 +130,9 @@ export const majorProjects = [
 ]
 
 export const artifacts = [
-  { title: "Crazy 8's", text: 'Eksplorasi alternatif layar dan pola interaksi sebelum memilih solusi.' },
-  { title: 'Low-fidelity', text: '15+ layar wireframe untuk menguji struktur dan hierarki konten.' },
-  { title: 'User flow', text: 'Enam langkah dari scan QR sampai pembayaran dan status pesanan.' },
-  { title: 'Information architecture', text: 'Menu, kategori, detail, keranjang, checkout, dan status.' },
-  { title: 'UI kit', text: 'Warna, tipografi, komponen form, kartu menu, serta ikonografi.' },
+  { title: 'User Flow', text: 'Perjalanan pelanggan dari scan QR sampai pembayaran dan status pesanan.' },
+  { title: 'Low-Fidelity Wireframe', text: '15+ layar wireframe untuk menguji struktur dan hierarki konten.' },
+  { title: 'Senja Rasa UI Kit', text: 'Palet warna, tipografi, ikon, dan komponen untuk layar aplikasi coffee shop.' },
 ]
 
 export const designPalette = [
@@ -189,11 +195,64 @@ export const menuItems = [
 ]
 
 export const testTasks = [
-  'Pindai QR meja dan buka menu.',
-  'Temukan minuman sesuai anggaran.',
-  'Sesuaikan item lalu ubah jumlah di keranjang.',
-  'Periksa rincian biaya dan pilih QRIS.',
-  'Cek status pesanan setelah pembayaran.',
+  {
+    task: 'Pindai QR meja dan buka menu.',
+    status: 'Berhasil',
+    finding: 'Konfirmasi hasil scan memberi langkah lanjut yang jelas menuju menu.',
+  },
+  {
+    task: 'Temukan minuman sesuai anggaran.',
+    status: 'Berhasil',
+    finding: 'Rentang harga Rp15.000–Rp75.000 dan kategori menu membantu menyaring pilihan.',
+  },
+  {
+    task: 'Sesuaikan item lalu ubah jumlah di keranjang.',
+    status: 'Berhasil',
+    finding: 'Kartu keranjang menyediakan ringkasan item dan kontrol jumlah.',
+  },
+  {
+    task: 'Periksa rincian biaya dan pilih QRIS.',
+    status: 'Berhasil',
+    finding: 'Keranjang menampilkan subtotal, Service Charge 5%, dan total; checkout menyediakan QRIS.',
+  },
+  {
+    task: 'Cek status pesanan setelah pembayaran.',
+    status: 'Berhasil',
+    finding: 'State berhasil dan gagal membantu memberi kejelasan status pesanan.',
+  },
+]
+
+export const testFeedback = [
+  {
+    topic: 'Scan QR',
+    text: 'Petunjuk scan dan konfirmasi meja terasa jelas sebelum masuk ke menu.',
+  },
+  {
+    topic: 'Pilih menu',
+    text: 'Filter rentang harga dan kategori membantu mempersempit pilihan menu.',
+  },
+  {
+    topic: 'Pembayaran',
+    text: 'Service Charge 5% dan total pembayaran terlihat sebelum lanjut ke checkout.',
+  },
+]
+
+export const testImprovements = [
+  {
+    area: 'Pemilihan menu',
+    before: 'Pilihan terasa banyak dan sulit disaring sesuai anggaran.',
+    after: 'Filter Rp15.000–Rp75.000, kategori, dan pengurutan harga tersedia di layar filter.',
+  },
+  {
+    area: 'Transparansi biaya',
+    before: 'Biaya tambahan baru terlihat saat tahap akhir pemesanan.',
+    after: 'Keranjang merinci subtotal, Service Charge 5%, dan total sebelum lanjut checkout.',
+  },
+  {
+    area: 'Status pesanan',
+    before: 'Konfirmasi setelah pembayaran belum cukup menonjol.',
+    after: 'State pembayaran berhasil dan riwayat pesanan memberi konfirmasi lanjutan.',
+  },
 ]
 
 export const prototypeScreens = [

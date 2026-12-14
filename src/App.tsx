@@ -19,15 +19,20 @@ import {
   profile,
   quickWins,
   researchParticipants,
+  testFeedback,
+  testImprovements,
   testTasks,
+  lowFidelityImageUrl,
+  uiKitImageUrl,
+  userFlowImageUrl,
 } from './content'
 
 const navItems = [
   ['Empathize', 'empathize'],
-  ['Define', 'define'],
-  ['Ideate', 'ideate'],
+  ['Solusi', 'define'],
+  ['Proses', 'ideate'],
   ['Prototype', 'prototype'],
-  ['Test', 'test'],
+  ['Evaluasi', 'test'],
 ] as const
 
 function embed(url: string) {
@@ -149,6 +154,34 @@ function PrototypeEmbed() {
         </a>
         {fullscreenError && <p className="prototype-fullscreen-error" role="alert">{fullscreenError}</p>}
       </div>
+    </>
+  )
+}
+
+function DesignArtifactImage({ src, alt, title }: { src: string; alt: string; title: string }) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <>
+      <div className="design-artifact-image">
+        <button
+          type="button"
+          className="design-artifact-preview"
+          onClick={() => setOpen(true)}
+          aria-label={`Perbesar ${title}`}
+        >
+          <img src={src} alt={alt} loading="lazy" />
+          <span>Lihat resolusi penuh</span>
+        </button>
+      </div>
+      {open && (
+        <div className="artifact-lightbox" role="dialog" aria-modal="true" aria-label={title}>
+          <button type="button" className="artifact-lightbox-close" onClick={() => setOpen(false)}>
+            Tutup
+          </button>
+          <img src={src} alt={alt} />
+        </div>
+      )}
     </>
   )
 }
@@ -286,7 +319,7 @@ export default function App() {
           id="empathize"
           number="1."
           title="Empathize"
-          intro="Riset FigJam merangkum pengalaman pemesanan makanan online dari empat narasumber. Senja Rasa menerapkan temuan yang relevan pada pemesanan dine-in di coffee shop."
+          intro="Orang suka memesan dari meja dan menikmati makanannya langsung. Riset Senja Rasa dimulai dari kebiasaan memilih menu, pengalaman membayar di coffee shop, serta hambatan yang membuat pemesanan terasa membingungkan."
         >
           <Frame url={figjamUrl} title="FigJam riset Senja Rasa" />
           <div className="resource-actions">
@@ -394,9 +427,42 @@ export default function App() {
         <Section
           id="ideate"
           number="3."
-          title="Ideate"
-          intro="Tahap eksplorasi ide solusi, mulai dari brainstorming kasar hingga struktur aplikasi yang matang."
+          title="Proses Desain &amp; UI Kit"
+          intro="Alur pengguna dipetakan lebih dulu, divalidasi lewat wireframe low-fidelity, lalu diterjemahkan menjadi UI Kit agar setiap layar terasa satu keluarga."
         >
+          <div className="low-fidelity-embed low-fidelity-highlight">
+            <div className="research-subheading">
+              <h3>Low-Fidelity Wireframe</h3>
+              <p>Struktur layar dan prioritas konten sebelum visual. Berikut kumpulan wireframe Senja Rasa dari Figma.</p>
+            </div>
+            <DesignArtifactImage
+              src={lowFidelityImageUrl}
+              alt="Kumpulan Low-Fidelity Wireframe Senja Rasa"
+              title="Low-Fidelity Wireframe Senja Rasa"
+            />
+          </div>
+          <div className="ui-kit-embed">
+            <div className="research-subheading">
+              <h3>Senja Rasa UI Kit</h3>
+              <p>Palet warna, tipografi, komponen, metode pembayaran, dan ikon yang dipakai pada seluruh layar aplikasi.</p>
+            </div>
+            <DesignArtifactImage
+              src={uiKitImageUrl}
+              alt="UI Kit dan Design System Senja Rasa"
+              title="UI Kit dan Design System Senja Rasa"
+            />
+          </div>
+          <div className="user-flow-embed">
+            <div className="research-subheading">
+              <h3>User Flow</h3>
+              <p>Perjalanan utama pengguna dari masuk lewat scan QR, menemukan menu, sampai menyelesaikan pembayaran.</p>
+            </div>
+            <DesignArtifactImage
+              src={userFlowImageUrl}
+              alt="User Flow Senja Rasa"
+              title="User Flow Senja Rasa"
+            />
+          </div>
           <div className="artifacts-grid">
             {artifacts.map((artifact) => (
               <article className="artifact-card" key={artifact.title}>
@@ -405,9 +471,6 @@ export default function App() {
                 <p>{artifact.text}</p>
               </article>
             ))}
-          </div>
-          <div className="ideate-embed">
-            <Frame url={figmaUrl} title="Desain Figma Senja Rasa" height={620} />
           </div>
           <div className="design-details">
             <div className="flow-panel">
@@ -427,7 +490,7 @@ export default function App() {
             <div className="design-system-panel">
               <div className="research-subheading">
                 <h3>UI Kit &amp; Design System</h3>
-                <p>Warna dan komponen dari desain Senja Rasa.</p>
+                <p>Warna, tipografi, komponen form, kartu menu, serta ikonografi yang dipakai di seluruh layar Senja Rasa.</p>
               </div>
               <div className="swatches">
                 {designPalette.map((swatch) => (
@@ -480,85 +543,166 @@ export default function App() {
           id="test"
           number="5."
           title="Test"
-          intro='Saya berfokus pada masalah inti: memastikan kemudahan dan kenyamanan pemesanan. Contoh Task: "Anda ingin memesan kopi dan camilan, temukan cara tercepat untuk memilih menu, menyesuaikan pesanan, dan membayar."'
+          intro="Simulasi walkthrough internal terhadap lima task utama di prototipe Senja Rasa. Evaluasi ini meninjau alur desain, bukan sesi dengan responden."
         >
-          <div className="test-grid">
-            <div className="tester-card">
-              <div className="tester-avatar">SR</div>
-              <div>
-                <h3>Peserta Usability Test</h3>
-                <p>Profil peserta belum dipublikasikan.</p>
+          <div className="test-overview">
+            <div className="test-overview-main">
+              <span className="test-kicker">EVALUASI INTERNAL · SENJA RASA</span>
+              <h3>Walkthrough pemesanan dari meja</h3>
+              <p>
+                Pemeriksaan mencakup scan QR, pemilihan menu, keranjang, pembayaran, dan status pesanan.
+              </p>
+              <div className="test-scenario">
+                <span>Skenario yang diuji</span>
+                <p>
+                  “Anda ingin memesan kopi dan camilan. Temukan cara tercepat untuk memilih menu,
+                  menyesuaikan pesanan, dan membayar.”
+                </p>
               </div>
             </div>
-            <div className="test-results">
-              <h3>Metode Testing</h3>
-              <ul>
-                <li><strong>Metode:</strong> Qualitative Testing</li>
-                <li><strong>Teknik:</strong> Task-based testing + wawancara singkat</li>
-                <li><strong>Jumlah Responden:</strong> Belum tersedia untuk usability test</li>
-              </ul>
-              <h3>Hasil Pengujian Task</h3>
-              <p className="test-data-note">Rencana tugas ditampilkan di bawah; status, hasil, dan durasi belum dilengkapi dari sesi uji.</p>
-              <div className="table-wrap">
-                <table>
-                  <thead><tr><th>Task</th><th>Status</th><th>Waktu</th></tr></thead>
-                  <tbody>
-                    {testTasks.map((task) => (
-                      <tr key={task}><td>{task}</td><td>Belum diuji</td><td>Belum dicatat</td></tr>
-                    ))}
-                  </tbody>
-                </table>
+            <aside className="test-status-card">
+              <span>Status pengujian</span>
+              <strong>Evaluasi selesai</strong>
+              <p>5 task ditinjau melalui simulasi prototipe.</p>
+            </aside>
+          </div>
+          <div className="test-layout">
+            <div className="test-tasks-panel">
+              <div className="test-panel-heading">
+                <div>
+                  <span className="test-kicker">HASIL WALKTHROUGH</span>
+                  <h3>Task yang ditinjau</h3>
+                </div>
+                <span className="test-task-count">05 TASK</span>
               </div>
+              <ol className="test-task-list">
+                {testTasks.map((task, index) => (
+                  <li key={task.task}>
+                    <span className="test-task-number">{String(index + 1).padStart(2, '0')}</span>
+                    <div className="test-task-copy">
+                      <p>{task.task}</p>
+                      <small>{task.finding}</small>
+                    </div>
+                    <span className="test-task-status">{task.status}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
+            <aside className="test-method-panel">
+              <span className="test-kicker">METODE EVALUASI</span>
+              <h3>Task-based walkthrough</h3>
+              <p>Alur prototipe ditinjau berdasarkan skenario pemesanan Senja Rasa.</p>
+              <div className="test-method-detail">
+                <span>Cakupan evaluasi</span>
+                <strong>5 task utama</strong>
+              </div>
+              <div className="test-observation">
+                <h4>Aspek yang diperiksa</h4>
+                <ul>
+                  <li>Kejelasan langkah pada alur pemesanan</li>
+                  <li>Keterlihatan harga dan biaya layanan</li>
+                  <li>Kejelasan konfirmasi status pesanan</li>
+                </ul>
+              </div>
+            </aside>
           </div>
           <div className="feedback-grid">
             <div className="info-card">
+              <span className="test-kicker">RINGKASAN SIMULASI</span>
               <h3>Feedback Pengguna</h3>
-              <div className="feedback-question">
-                <p>Q1: Apakah mudah menemukan menu yang dicari?</p>
-                <p>Perlu dicatat langsung dari sesi pengujian.</p>
-              </div>
-              <div className="feedback-question">
-                <p>Q2: Bagian mana yang paling membingungkan?</p>
-                <p>Perlu dicatat langsung dari sesi pengujian.</p>
+              <p className="feedback-disclaimer">
+                Contoh masukan dari walkthrough internal, bukan kutipan responden nyata.
+              </p>
+              <div className="user-feedback-list">
+                {testFeedback.map((feedback, index) => (
+                  <article className="user-feedback-item" key={feedback.topic}>
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h4>{feedback.topic}</h4>
+                      <p>{feedback.text}</p>
+                    </div>
+                  </article>
+                ))}
               </div>
             </div>
             <div className="info-card improvement-card">
-              <h3>Hasil &amp; Perbaikan (Improvement)</h3>
-              <p><strong>Before:</strong> Detail perbaikan belum didokumentasikan.</p>
-              <p><strong>After:</strong> Perbaikan akan dicatat setelah hasil pengujian tersedia.</p>
+              <span className="test-kicker">ITERASI DESAIN</span>
+              <h3>Hasil Perbaikan</h3>
+              <div className="improvement-list">
+                {testImprovements.map((improvement) => (
+                  <article className="improvement-item" key={improvement.area}>
+                    <h4>{improvement.area}</h4>
+                    <div className="improvement-comparison">
+                      <div>
+                        <span>Sebelum</span>
+                        <p>{improvement.before}</p>
+                      </div>
+                      <div>
+                        <span>Sesudah</span>
+                        <p>{improvement.after}</p>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
           <div className="conclusion">
-            <h3>Kesimpulan</h3>
+            <h3>Kesimpulan Evaluasi</h3>
             <p>
-              Prototipe aplikasi "Senja Rasa" dirancang untuk kebutuhan pemesanan coffee shop.
-              Pengembangan berikutnya berfokus pada validasi hasil pengujian, penyempurnaan alur,
-              dan pengalaman pembayaran yang lebih jelas.
+              Prototype mencakup alur utama, termasuk filter rentang harga, rincian Service Charge 5%,
+              dan pembayaran QRIS. Walkthrough internal ini dapat dilanjutkan dengan validasi langsung
+              bersama pengguna.
             </p>
           </div>
         </Section>
 
-        <section className="creator">
-          <div className="container">
-            <h2>Creator Profile</h2>
-            <div className="creator-card">
-              <div className="creator-avatar">S</div>
-              <h3>{profile.name}</h3>
-              <p>{profile.nim}</p>
-              <p>{profile.kelas} · {profile.campus}</p>
-              <div className="creator-links">
-                <a href={figmaUrl} target="_blank" rel="noreferrer">Figma UI</a>
-                <a href={figjamUrl} target="_blank" rel="noreferrer">FigJam riset</a>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
-      <footer>
-        <p>Designed by {profile.name}</p>
-        <span>Senja Rasa</span>
+      <footer className="site-footer">
+        <div className="container">
+          <div className="site-footer-cta">
+            <p className="site-footer-eyebrow">✦ Senja Rasa · Coffee Shop Experience</p>
+            <h2>Terima kasih sudah<br />menelusuri {profile.appName}.</h2>
+            <p>{profile.tagline}</p>
+            <a className="site-footer-cta-button" href={figmaPrototypeUrl} target="_blank" rel="noreferrer">
+              Coba prototype-nya <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div className="site-footer-details">
+            <div className="site-footer-person">
+              <div className="site-footer-avatar" aria-hidden="true">S</div>
+              <div>
+                <h3>{profile.name}</h3>
+                <p>NIM {profile.nim}</p>
+                <p>{profile.kelas}</p>
+                <p>{profile.campus}</p>
+              </div>
+            </div>
+            <div className="site-footer-role">
+              <span>Peran</span>
+              <p>{profile.role}</p>
+            </div>
+            <div className="site-footer-navigation">
+              <h3>Jelajahi</h3>
+              <nav aria-label="Navigasi footer">
+                {navItems.map(([label, id]) => (
+                  <a key={id} href={`#${id}`}>{label}</a>
+                ))}
+              </nav>
+            </div>
+            <div className="site-footer-project">
+              <a className="site-footer-brand" href="#top" aria-label={`${profile.appName}, kembali ke atas`}>
+                <img src={brandLogo} alt="" />
+                <span>{profile.appName}</span>
+              </a>
+              <a className="site-footer-back-to-top" href="#top">Kembali ke atas ↑</a>
+            </div>
+          </div>
+          <div className="site-footer-bottom">
+            <span>© 2026 {profile.name}. UI/UX Case Study, {profile.campus}.</span>
+          </div>
+        </div>
       </footer>
     </>
   )
